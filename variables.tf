@@ -24,6 +24,10 @@ Optional:
         - retention_duration (required)
         - rule_id (optional)
         - units (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -49,6 +53,11 @@ EOT
       rule_id            = optional(number)
       units              = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
